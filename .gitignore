@@ -1,0 +1,25 @@
+build/
+venv/
+results/
+trash/
+drawio/
+local_tests/
+*.drawio
+*.drawio.dtmp
+*.drawio.bkp
+*.vcd
+*.fst
+*.json
+*.bit
+*.rpt
+*.out
+.Xil/
+*.jou
+*.log
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes

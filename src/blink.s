@@ -3,13 +3,25 @@
 .global _start
 
 _start:
+    lui t1, 0x6001F # timer group 0
+
+    addi t0, t1, 0x0048 # TIM_WDTCONFIGO_REG
+    li t2, 0x00048000   # set 0 flash boot mod
+
+    sw t2, 0(t0)
+
+    addi t0, t1, 0x0090 # RTC_CNTL_WDTCONFIGO_REG
+    li t2, 0x00012200   # set 0 flash boot mod
+
+    sw t2, 0(t0)
 
     lui t1, 0x60004 # GPIO adress space 
 
-    lui  t3, 0x0025 # 40_000_000 count 
-    addi t4, x0, 0x500 
-    slli t4, t4, 1
-    add  t3, t3, t4  
+    # lui  t3, 0x0125 # 40_000_000 count 
+    # addi t4, x0, 0x500 
+    # slli t4, t4, 1
+    # add  t3, t3, t4  
+    li t3, 0x00200000
 
     #step one
     addi t0, t1, 0x574 # GPIO_FUNCn_OUT_SEL_CFG_REG 
@@ -41,6 +53,7 @@ _start:
 
     sw t2, 0(t0)
 
+begin:
 
     add t4, x0, x0
 loop:
@@ -52,4 +65,19 @@ loop:
     slli t2, t2, 8
 
     sw t2, 0(t0)
+
+
+    add t4, x0, x0
+loop1:
+    addi t4, t4, 1
+    bne  t3, t4, loop1
+    
+    addi t0, t1, 0x0C # set reg
+    addi t2, x0, 1
+    slli t2, t2, 8
+
+    sw t2, 0(t0)
+
+    j begin
+
      

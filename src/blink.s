@@ -17,12 +17,6 @@ _start:
 
     lui t1, 0x60004 # GPIO adress space 
 
-    # lui  t3, 0x0125 # 40_000_000 count 
-    # addi t4, x0, 0x500 
-    # slli t4, t4, 1
-    # add  t3, t3, t4  
-    li t3, 0x00200000
-
     #step one
     addi t0, t1, 0x574 # GPIO_FUNCn_OUT_SEL_CFG_REG 
     addi t2, x0, 0x80  # 
@@ -53,6 +47,13 @@ _start:
 
     sw t2, 0(t0)
 
+
+    # lui  t3, 0x0125 # 40_000_000 count 
+    # addi t4, x0, 0x500 
+    # slli t4, t4, 1
+    # add  t3, t3, t4  
+    li t3, 0x00200000 #set counter value
+
 begin:
 
     add t4, x0, x0
@@ -60,7 +61,7 @@ loop:
     addi t4, t4, 1
     bne  t3, t4, loop
     
-    addi t0, t1, 0x08 # set reg
+    addi t0, t1, 0x08 # set reg GPIO_OUT_W1TS_REG to set GPIO_OUT_REG
     addi t2, x0, 1
     slli t2, t2, 8
 
@@ -72,7 +73,7 @@ loop1:
     addi t4, t4, 1
     bne  t3, t4, loop1
     
-    addi t0, t1, 0x0C # set reg
+    addi t0, t1, 0x0C # set reg GPIO_OUT_W1TC_REG to clear GPIO_OUT_REG
     addi t2, x0, 1
     slli t2, t2, 8
 

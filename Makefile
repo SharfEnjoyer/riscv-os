@@ -8,15 +8,16 @@ CFLAGS  = -march=rv32imc_zicsr -mabi=ilp32 \
           -T linker.ld -Wl,--gc-sections
 
 TARGET = build/blink
+SRC = blink.s
 
-all: $(TARGET).elf
+all: $(TARGET).elf 
 
 build: 
 	mkdir -p build
 
 $(TARGET).elf: build \
-	src/blink.s linker.ld
-	$(CC) $(CFLAGS) -o $@ src/blink.s
+	src/$(SRC) linker.ld
+	$(CC) $(CFLAGS) -o $@ src/$(SRC)
 
 $(TARGET).bin: build \
 	$(TARGET).elf

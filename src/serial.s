@@ -5,6 +5,7 @@ msg: .string "hello world "
 .global _start
 
 _start:
+    # turn off flash boot mode in timer
     lui t1, 0x6001F # timer group 0
 
     addi t0, t1, 0x0048 # TIM_WDTCONFIGO_REG
@@ -17,6 +18,7 @@ _start:
 
     sw t2, 0(t0)
 
+    # USB Serial
     lui t1, 0x60043 # USB Serial/JTAG adress space 
 
     addi t0, t1, 0x00  # USB_SERIAL_JTAG_EP1_REG (0x0000)

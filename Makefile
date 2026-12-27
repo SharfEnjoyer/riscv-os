@@ -7,8 +7,8 @@ CFLAGS  = -march=rv32imc_zicsr -mabi=ilp32 \
           -nostdlib -ffreestanding -Os -Wall \
           -T linker.ld -Wl,--gc-sections
 
-TARGET = build/blink
-SRC = blink.s
+TARGET = build/timer
+SRC = examples/timer.s
 
 all: $(TARGET).elf 
 
@@ -16,8 +16,8 @@ build:
 	mkdir -p build
 
 $(TARGET).elf: build \
-	src/$(SRC) linker.ld
-	$(CC) $(CFLAGS) -o $@ src/$(SRC)
+	$(SRC) linker.ld
+	$(CC) $(CFLAGS) -o $@ $(SRC)
 
 $(TARGET).bin: build \
 	$(TARGET).elf

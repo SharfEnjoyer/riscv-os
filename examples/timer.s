@@ -20,11 +20,11 @@ _start:
     sw t2, 0x0118(t1) # INTERRUPT_CORE0_CPU_INT_PRI_n_REG (n: 1 - 31)(0x0118 + 0x4*n)
 
     li t2, 1
-    sw t2, 0x0194(t1) # INTERRUPT_CORE0_CPU_INT_THRESH_REG (0x0194
+    sw t2, 0x0194(t1) # INTERRUPT_CORE0_CPU_INT_THRESH_REG
 
     #step 4, enable
     li t2, 0x2
-    sw t2, 0x0104(t1)
+    sw t2, 0x0104(t1) # INTERRUPT_CORE0_CPU_INT_ENABLE_REG
 
     #setup systimer interrupt into cpu interrupt id 1
     li t2, 0x1
@@ -60,13 +60,9 @@ _start:
     addi t2, x0, 0x80  # 
     sw t2, 0x0574(s1)# GPIO_FUNCn_OUT_SEL_CFG_REG 
 
-    addi s2, x0, 1
-    slli s2, s2, 8
+    li s2, (1 << 8)
     sw s2, 0x000C(s1) # clear reg, set 0
-
-    addi t2, x0, 1
-    slli t2, t2, 8
-    sw t2, 0x24(s1) # set enable reg
+    sw s2, 0x24(s1) # set enable reg
 
     #step two
     addi t2, x0, 0x02  # 

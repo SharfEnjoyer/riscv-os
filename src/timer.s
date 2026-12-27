@@ -1,26 +1,15 @@
-.section .data
-    msg: .string "hello world "
-
 .section .text
+.option norvc  #all commands 4 byte
 
 .global _start
 
-.align 8
-mtvec_j:
-    nop
-    nop
-    j togle
-    mret
 
 _start:
     #interrupt setting
     li t1, 0x600c2000 #interrupt matrix 
 
     #step 1, set MIE zero
-    csrr t0, 0x300
-    li t2, 0xFFFFFFF7
-    and t0, t0, t2
-    csrw 0x300, t0
+    csrrci t0, 0x300, 8
 
     #step 2, Configure CPU interrupt type.
     li t2, 0x0 # set edge type for ID=1 trap-vector 
@@ -49,10 +38,7 @@ _start:
     fence
 
     #step 6, MIE, csr interrupt enable
-    csrr t0, 0x300
-    li t2, 0x8
-    or t0, t0, t2
-    csrw 0x300, t0
+    csrrsi t0, 0x300, 8
 
     
     
@@ -153,3 +139,10 @@ togle:
     sw s2, 0(s5)
 
     mret
+
+.balign 256
+mtvec_j:
+    nop
+    j togle
+    mret
+    

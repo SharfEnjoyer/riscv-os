@@ -7,8 +7,15 @@ CFLAGS  = -march=rv32imc_zicsr -mabi=ilp32 \
           -nostdlib -ffreestanding -Os -Wall \
           -T linker.ld -Wl,--gc-sections
 
-TARGET = build/timer
-SRC = examples/timer.s
+# TARGET = build/timer
+# SRC = examples/timer.s
+
+TARGET = build/startup
+SRC = src/startup.s \
+	  src/kernel.s \
+	  src/drivers.s \
+	  src/main.c \
+	  
 
 all: $(TARGET).elf 
 

@@ -1,6 +1,5 @@
 
 stack = ORIGIN(DRAM) + LENGTH(DRAM); 
-gpoint = (ORIGIN(DRAM) + LENGTH(DRAM)) / 2;
 
 MEMORY{
     DRAM (rwx) : ORIGIN = 0x3FCA0000, LENGTH = 0x00010000
@@ -22,4 +21,37 @@ SECTIONS{
         *(.data*)
     } > DRAM
 
+    .rodata :
+    {
+        *(.rodata)
+        *(.rodata*)
+    } > DRAM
+
+    .srodata :
+    {
+        *(.srodata)
+        *(.srodata*)
+    } > DRAM
+
+    .sdata :
+    {
+        . = ALIGN(4);
+
+        PROVIDE(__global_pointer$ = . + 0x800);
+
+        *(.sdata)
+        *(.sdata*)
+    } > DRAM
+
+    .bss :
+    {
+        *(.bss)
+        *(.bss*)
+    } > DRAM
+
+    .sbss :
+    {
+        *(.sbss)
+        *(.sbss*)
+    } > DRAM
 }

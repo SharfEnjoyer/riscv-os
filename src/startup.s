@@ -11,7 +11,10 @@
     .equ SYSTIMER,  0x60023000
 
     .global task2
-    .section .text
+
+.section .text
+    .option norvc  #all commands 4 byte
+
     .global _start
 
 _start:
@@ -20,10 +23,10 @@ _start:
     csrrci t0, mstatus, 8 # csr = 0x300 
 
     # 2. Initialize stack pointer
-    li sp, stack
+    la sp, stack
 
     # 3. Initialize global pointer
-    li gp, gpoint
+    la gp, __global_pointer$
 
     # 4. Initialize .data and .bss
     #todo
@@ -37,7 +40,7 @@ _start:
     li t2, 0x00012200   # set 0 flash boot mod
     sw t2, 0x0090(t1) # RTC_CNTL_WDTCONFIGO_REG    
 
-    # 6. Initialize GPIO
+    # 6. Configure GPIO
     li s1, GPIO # GPIO adress space 
 
     #step one
@@ -136,10 +139,10 @@ halt:
     j halt
 
 
-.balign 256
+    .balign 256
 mtvec_j:
     j unexpected_trap # Base + 0
-    j task2           # Base + 4, CPU IRQ1
+    j timer_handler   # Base + 4, CPU IRQ1
     .rept 30 
     j unexpected_trap # CPU IRQ2..31
     .endr
@@ -150,3 +153,15 @@ unexpected_trap:
     csrr a2, mtval
 trap_stop:
     j trap_stop
+
+.section .bss
+    .balign 4
+
+current_task:
+    .space 4
+
+task_sp:
+    .space 4
+
+task2_sp:
+    .space 4

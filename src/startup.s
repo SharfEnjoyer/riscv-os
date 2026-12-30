@@ -1,7 +1,7 @@
     .extern stack
-    .extern gpoint
     .extern main
 
+#   
     .equ INTC,      0x600c2000
     .equ SYSTEM,    0x600c0000
     .equ TG0,       0x6001f000
@@ -9,8 +9,6 @@
     .equ GPIO,      0x60004000
     .equ IO_MUX,    0x60009000
     .equ SYSTIMER,  0x60023000
-
-    .global task2
 
 .section .text
     .option norvc  #all commands 4 byte
@@ -22,11 +20,16 @@ _start:
     # 1. Disable interrupts
     csrrci t0, mstatus, 8 # csr = 0x300 
 
-    # 2. Initialize stack pointer
-    la sp, stack
+    # 2. Initialize global pointer
+    .option push
+    .option norelax
 
-    # 3. Initialize global pointer
     la gp, __global_pointer$
+
+    .option pop
+
+    # 3. Initialize stack pointer
+    la sp, stack
 
     # 4. Initialize .data and .bss
     #todo
@@ -153,15 +156,3 @@ unexpected_trap:
     csrr a2, mtval
 trap_stop:
     j trap_stop
-
-.section .bss
-    .balign 4
-
-current_task:
-    .space 4
-
-task_sp:
-    .space 4
-
-task2_sp:
-    .space 4
